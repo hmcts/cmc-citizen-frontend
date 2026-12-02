@@ -1293,9 +1293,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mswjs/interceptors@npm:^0.45.11":
-  version: 0.45.12
-  resolution: "@mswjs/interceptors@npm:0.45.12"
+"@mswjs/interceptors@npm:^0.45.14":
+  version: 0.45.14
+  resolution: "@mswjs/interceptors@npm:0.45.14"
   dependencies:
     "@open-draft/until": "npm:^3.0.1"
     "@types/debug": "npm:^4.1.13"
@@ -1303,7 +1303,7 @@ __metadata:
     is-node-process: "npm:^1.2.0"
     outvariant: "npm:^1.4.3"
     rettime: "npm:^0.11.12"
-  checksum: 10/4f96940fd89595438902dd91ef89f00a61af23869d3e0cc023fd16229f94c422946fbffa09f421feb91ea9a3982cf9270f25f27dfa3dd9e32281350a09ce2b40
+  checksum: 10/0b624c9a6ad304fd7960a8d3ba0417b2eaffe3645cd796236348853fd53f5af2d2473586f6cf15b0af93b803c4969c69052b833c7800c2840a176f3ad98601cd
   languageName: node
   linkType: hard
 
@@ -5110,7 +5110,7 @@ __metadata:
     class-transformer: "npm:^0.5.1"
     classlist-polyfill: "npm:^1.2.0"
     cmc-cookies-manager: "github:hmcts/cmc-cookies-manager#3.0.3"
-    codeceptjs: "npm:4.2.5"
+    codeceptjs: "npm:4.2.6"
     codecov: "npm:^3.8.2"
     config: "npm:^5.0.0"
     connect-redis: "npm:^7.1.0"
@@ -5205,9 +5205,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"codeceptjs@npm:4.2.5":
-  version: 4.2.5
-  resolution: "codeceptjs@npm:4.2.5"
+"codeceptjs@npm:4.2.6":
+  version: 4.2.6
+  resolution: "codeceptjs@npm:4.2.6"
   dependencies:
     "@codeceptjs/configure": "npm:^4.0.0-beta.4"
     "@codeceptjs/helper": "npm:2.0.4"
@@ -5265,7 +5265,7 @@ __metadata:
     codeceptjs: bin/codecept.js
     codeceptjs-mcp: bin/mcp-server.js
     codeceptq: bin/codeceptq.js
-  checksum: 10/1b9525099b4ab1489f4eb9b4f1b71139a26b467bb3773210fe4e8afa833b7b52b160256e261a6937be092591e545bbe3ad5106b757a3a359fd57990621962f63
+  checksum: 10/eb8a0af023acb70d7a598e3d51998edc5ea66b64adbab30732306d49670a5ab920bc509fc7c827919d742bad763b525abd1cd2ba1906a5bfe540b45b3601112d
   languageName: node
   linkType: hard
 
@@ -11373,11 +11373,11 @@ __metadata:
   linkType: hard
 
 "nock@npm:^15.0.0":
-  version: 15.0.6
-  resolution: "nock@npm:15.0.6"
+  version: 15.0.7
+  resolution: "nock@npm:15.0.7"
   dependencies:
-    "@mswjs/interceptors": "npm:^0.45.11"
-  checksum: 10/785c23ea89a38ca2ba99aff26c552dcca5c4c2c60ddbcf38b69881c239ce907f60a98fb7c6dadadd5bd60035ed4a400f7abfc38681a6732f7f721dc680cead34
+    "@mswjs/interceptors": "npm:^0.45.14"
+  checksum: 10/0f6630525d7995aed38bc2ec575630f7c717a922ed940c490b286abb6c0fb6bb3bdf8c91cfb30412376ee747bfc3883ad717db624d43093b0e4f7a24b3916e0d
   languageName: node
   linkType: hard
 
