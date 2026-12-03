@@ -36,6 +36,15 @@
       "automergeType": "pr"
     },
     {
+      "description": "Match the seven-day Yarn npm age gate for routine updates",
+      "matchDatasources": [
+        "npm"
+      ],
+      "minimumReleaseAge": "7 days",
+      "internalChecksFilter": "strict",
+      "prCreation": "not-pending"
+    },
+    {
       "matchManagers": [
         "helmv3"
       ],
