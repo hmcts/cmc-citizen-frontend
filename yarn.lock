@@ -4173,9 +4173,9 @@ __metadata:
   linkType: hard
 
 "bl@npm:^7.0.0":
-  version: 7.0.18
-  resolution: "bl@npm:7.0.18"
-  checksum: 10/c589583155d7712974e5efd3a0015b93b6201f2538b01b076c60d599e3bb62505338bf0baac3ae8fa679477f0b0636990c86914d7d114126eb88d7db383746d5
+  version: 7.0.19
+  resolution: "bl@npm:7.0.19"
+  checksum: 10/a3c178763f49f5e95872061a13a3c9620f3b8426084b35447b78ff766030be00c0dea697d4d7b87d57efd59ed89f595f418bf5ced9c95f27f5121033229e3089
   languageName: node
   linkType: hard
 
@@ -8973,14 +8973,14 @@ __metadata:
   linkType: hard
 
 "i18next@npm:>=17.0.11, i18next@npm:^27.0.0":
-  version: 27.2.7
-  resolution: "i18next@npm:27.2.7"
+  version: 27.2.9
+  resolution: "i18next@npm:27.2.9"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10/d2902927251d5ea7bec36f98ec9a33910d06e49a39f11a6351c7ed2b3fc4f78207e904654db8d2508bd93ee1fccce2036c2d755ee5ad99b0812b54730ef0ab1c
+  checksum: 10/43b85c209d579b3edb1512c04002542f494fef2ab99f329f7b839a1aa22be461a7904fd317b1006284f435c41510f88c2e1c116da96f15fc567e6e31b5643468
   languageName: node
   linkType: hard
 
@@ -15887,10 +15887,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"websocket-extensions@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "websocket-extensions@npm:0.2.0"
-  checksum: 10/228cda6c23da7d12a6132bbdbfbf262f5630945ad919afa2d989ffc414c8ad56130734e162f38c13faf57d3f5d194b40ec4525e2cd1c26352c530e34ecc763d1
+"websocket-extensions@npm:^0.3.0":
+  version: 0.3.0
+  resolution: "websocket-extensions@npm:0.3.0"
+  checksum: 10/256ec7be287c6ed83b8e406180b34e84fec1c7c5a7514c872e8611efe081118e645295a472619c4f158059e12a8cc47b33c928605efda1efbb869919fc6cd54e
   languageName: node
   linkType: hard
 
