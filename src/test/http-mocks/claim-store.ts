@@ -834,7 +834,7 @@ export const samplePaginationInfoObj = {
 }
 
 export const sampleDefendantResponseAlreadyPaidWithMediationObj = {
-  ...this.sampleClaimIssueObj,
+  ...sampleClaimIssueObj,
   respondedAt: '2017-07-25T22:45:51.785',
   response: {
     responseType: 'FULL_DEFENCE',
@@ -860,7 +860,7 @@ export const sampleDefendantResponseAlreadyPaidWithMediationObj = {
 }
 
 export const sampleDefendantResponseAlreadyPaidWithNoMediationObj = {
-  ...this.sampleClaimIssueObj,
+  ...sampleClaimIssueObj,
   respondedAt: '2017-07-25T22:45:51.785',
   response: {
     responseType: 'FULL_DEFENCE',
@@ -886,7 +886,7 @@ export const sampleDefendantResponseAlreadyPaidWithNoMediationObj = {
 }
 
 export const samplePartialAdmissionWithPaymentBySetDateResponseObj = {
-  ...this.sampleClaimIssueObj,
+  ...sampleClaimIssueObj,
   respondedAt: '2017-07-25T22:45:51.785',
   claimantRespondedAt: '2017-07-25T22:45:51.785',
   response: partialAdmissionWithSoMPaymentBySetDateData
@@ -900,7 +900,7 @@ export const samplePartialAdmissionWithPaymentBySetDateCompanyData = {
 
 export function samplePartialAdmissionWithPayImmediatelyData () {
   return {
-    ...this.sampleClaimIssueObj,
+    ...sampleClaimIssueObj,
     respondedAt: '2017-07-25T22:45:51.785',
     claimantRespondedAt: '2017-07-25T22:45:51.785',
     response: partialAdmissionWithImmediatePaymentData()
@@ -909,7 +909,7 @@ export function samplePartialAdmissionWithPayImmediatelyData () {
 
 export function samplePartialAdmissionWithPayImmediatelyDataV2 () {
   return {
-    ...this.sampleClaimIssueObj,
+    ...sampleClaimIssueObj,
     respondedAt: '2017-07-25T22:45:51.785',
     claimantRespondedAt: '2017-07-25T22:45:51.785',
     response: partialAdmissionWithImmediatePaymentDataV2()
@@ -957,7 +957,7 @@ export const sampleFullAdmissionWithPaymentByInstalmentsResponseObjWithUnReasona
 }
 
 export const sampleFullDefenceRejectEntirely = {
-  ...this.sampleClaimIssueObj,
+  ...sampleClaimIssueObj,
   respondedAt: '2017-07-25T22:45:51.785',
   response: defenceWithDisputeData
 }
@@ -1248,7 +1248,7 @@ export function resolveCreateClaimCitizen (claimOverride?: object): mock.Scope {
 
 export function resolveSaveOrder () {
   const expectedData = {
-    ...this.sampleClaimIssueObj,
+    ...sampleClaimIssueObj,
     reviewOrder: {
       reason: 'some reason',
       requestedBy: MadeBy.CLAIMANT,
