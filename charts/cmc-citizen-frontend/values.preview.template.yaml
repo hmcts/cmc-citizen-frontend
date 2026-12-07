@@ -67,7 +67,7 @@ cmc-claim-store:
   enabled: true
   java:
     imagePullPolicy: Always
-    image: hmctsprod.azurecr.io/cmc/claim-store:latest
+    image: hmctsprod.azurecr.io/cmc/claim-store:pr-pr-3595-2272db7-20261204113521
     releaseNameOverride: ${SERVICE_NAME}-claim-store
     ingressHost: claim-store-${SERVICE_FQDN}
     readinessDelay: 250  # ccd-stack will start much slower
@@ -76,7 +76,7 @@ cmc-claim-store:
     keyVaults: []
     environment:
       AZURE_APPLICATIONINSIGHTS_INSTRUMENTATIONKEY: ${AZURE_APPLICATIONINSIGHTS_INSTRUMENTATIONKEY}
-      image: hmctsprod.azurecr.io/cmc/claim-store:pr-pr-3595-2272db7-20261204113521
+      APPINSIGHTS_CONNECTION_STRING: ${APPINSIGHTS_CONNECTION_STRING}
       CLAIM_STORE_DB_PASSWORD: ${CLAIM_STORE_DB_PASSWORD}
       CMC_DB_PASSWORD: ${CMC_DB_PASSWORD}
       CMC_DB_USERNAME: ${CMC_DB_USERNAME}
