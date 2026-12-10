@@ -5110,7 +5110,7 @@ __metadata:
     class-transformer: "npm:^0.5.1"
     classlist-polyfill: "npm:^1.2.0"
     cmc-cookies-manager: "github:hmcts/cmc-cookies-manager#3.0.3"
-    codeceptjs: "npm:4.2.6"
+    codeceptjs: "npm:4.2.7"
     codecov: "npm:^3.8.2"
     config: "npm:^5.0.0"
     connect-redis: "npm:^7.1.0"
@@ -5205,9 +5205,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"codeceptjs@npm:4.2.6":
-  version: 4.2.6
-  resolution: "codeceptjs@npm:4.2.6"
+"codeceptjs@npm:4.2.7":
+  version: 4.2.7
+  resolution: "codeceptjs@npm:4.2.7"
   dependencies:
     "@codeceptjs/configure": "npm:^4.0.0-beta.4"
     "@codeceptjs/helper": "npm:2.0.4"
@@ -5225,7 +5225,7 @@ __metadata:
     cheerio: "npm:^1.0.0"
     chokidar: "npm:^5.0.0"
     commander: "npm:15.0.0"
-    cross-spawn: "npm:7.0.6"
+    cross-spawn: "npm:7.1.2"
     css-to-xpath: "npm:0.1.0"
     csstoxpath: "npm:1.6.0"
     envinfo: "npm:7.21.0"
@@ -5265,7 +5265,7 @@ __metadata:
     codeceptjs: bin/codecept.js
     codeceptjs-mcp: bin/mcp-server.js
     codeceptq: bin/codeceptq.js
-  checksum: 10/eb8a0af023acb70d7a598e3d51998edc5ea66b64adbab30732306d49670a5ab920bc509fc7c827919d742bad763b525abd1cd2ba1906a5bfe540b45b3601112d
+  checksum: 10/a4d11f13e03c356d54a36a3ef085efbbed9b85cbe1fdd50e73d57c080e3388fc937cfb473abf5c46e616c0c72fb695f89b2da1a3f56703c1dcf2b61d13dbef0d
   languageName: node
   linkType: hard
 
@@ -5726,14 +5726,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cross-spawn@npm:7.0.6, cross-spawn@npm:^7.0.0, cross-spawn@npm:^7.0.3, cross-spawn@npm:^7.0.5, cross-spawn@npm:^7.0.6":
-  version: 7.0.6
-  resolution: "cross-spawn@npm:7.0.6"
+"cross-spawn@npm:7.1.2":
+  version: 7.1.2
+  resolution: "cross-spawn@npm:7.1.2"
   dependencies:
     path-key: "npm:^3.1.0"
     shebang-command: "npm:^2.0.0"
     which: "npm:^2.0.1"
-  checksum: 10/0d52657d7ae36eb130999dffff1168ec348687b48dd38e2ff59992ed916c88d328cf1d07ff4a4a10bc78de5e1c23f04b306d569e42f7a2293915c081e4dfee86
+  checksum: 10/04a29c96a6d2323485bc227bce1449be989bc574d53574f6edf49996b06d701c89aee8ddff58190aea30c127368e70cad11a0f1ee24f71a9debe243a354c0341
   languageName: node
   linkType: hard
 
@@ -5744,6 +5744,17 @@ __metadata:
     path-key: "npm:^4.0.0"
     shebang-command: "npm:^2.0.0"
   checksum: 10/2dd382a9a2894a87225be4bd652e7e06bb3e70e8807814bd38e6ca9ba05c56e956752a6c897062a6f2f75ed570f9ab284ee3bee6b27b4ddc0a8403b931648f93
+  languageName: node
+  linkType: hard
+
+"cross-spawn@npm:^7.0.0, cross-spawn@npm:^7.0.3, cross-spawn@npm:^7.0.5, cross-spawn@npm:^7.0.6":
+  version: 7.0.6
+  resolution: "cross-spawn@npm:7.0.6"
+  dependencies:
+    path-key: "npm:^3.1.0"
+    shebang-command: "npm:^2.0.0"
+    which: "npm:^2.0.1"
+  checksum: 10/0d52657d7ae36eb130999dffff1168ec348687b48dd38e2ff59992ed916c88d328cf1d07ff4a4a10bc78de5e1c23f04b306d569e42f7a2293915c081e4dfee86
   languageName: node
   linkType: hard
 
