@@ -22,7 +22,8 @@ def secrets = [
      secret('microservicekey-ccd-definition', 'DEFINITION_STORE_S2S_KEY'),
      secret('microservicekey-ccd-gw', 'API_GATEWAY_S2S_KEY'),
      secret('microservicekey-ccd-ps', 'PRINT_S2S_KEY'),
-     secret('microservicekey-ccd-admin', 'ADMIN_S2S_KEY')
+     secret('microservicekey-ccd-admin', 'ADMIN_S2S_KEY'),
+     secret('microservicekey-ccd-case-document-am-api', 'CASE_DOCUMENT_AM_API_S2S_SECRET')
     ],
   'cmc-${env}':
     [
