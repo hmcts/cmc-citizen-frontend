@@ -29,3 +29,8 @@ dependencies:
     version: 1.0.57
     repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: xui-webapp.enabled
+
+  - name: ccd-case-document-am-api
+    version: 1.7.20
+    repository: 'oci://hmctsprod.azurecr.io/helm'
+    condition: ccd-case-document-am-api.enabled
