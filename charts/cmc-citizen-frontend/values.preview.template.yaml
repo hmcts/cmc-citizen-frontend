@@ -125,6 +125,7 @@ cmc-claim-store:
       COURT_FINDER_API_URL: http://fact-api-aat.service.core-compute-aat.internal
       DOCUMENT_MANAGEMENT_URL: http://ccd-case-document-am-api-aat.service.core-compute-aat.internal
       USER_TOKEN_CACHE_ENABLED: true
+      IDAM_S2S_AUTH_SERVICES_ALLOWED: ccd_data,cmc
 
     postgresql:
       enabled: true
