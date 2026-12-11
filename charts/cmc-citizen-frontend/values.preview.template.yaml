@@ -124,6 +124,7 @@ cmc-claim-store:
       OIDC_ISSUER: https://forgerock-am.service.core-compute-idam-aat2.internal:8443/openam/oauth2/realms/root/realms/hmcts
       COURT_FINDER_API_URL: http://fact-api-aat.service.core-compute-aat.internal
       DOCUMENT_MANAGEMENT_URL: http://${SERVICE_NAME}-cdam
+      CASE_DOCUMENT_AM_URL: http://${SERVICE_NAME}-cdam
       USER_TOKEN_CACHE_ENABLED: true
       IDAM_S2S_AUTH_SERVICES_ALLOWED: ccd_data,cmc
 
