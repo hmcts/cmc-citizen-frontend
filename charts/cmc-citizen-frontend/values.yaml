@@ -99,6 +99,8 @@ ccd:
           - microservicekey-ccd-admin
 cmc-claim-store:
   enabled: false
+ccd-case-document-am-api:
+  enabled: false
 xui-webapp:
   enabled: false
 elastic:
