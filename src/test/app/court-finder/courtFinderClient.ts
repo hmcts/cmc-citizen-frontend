@@ -1,9 +1,9 @@
-import nock from 'nock'
 import * as chai from 'chai'
-import chaiAsPromised from 'chai-as-promised'
 import { CourtFinderClient } from 'court-finder-client/courtFinderClient'
 import { CourtFinderResponse } from 'court-finder-client/courtFinderResponse'
 
+const nock = require('nock')
+const chaiAsPromised = require('chai-as-promised')
 const mockClient = 'http://localhost'
 const courtFinderClient: CourtFinderClient = new CourtFinderClient(mockClient)
 
@@ -68,6 +68,26 @@ const expectedResponse = {
 describe('CourtFinderClient', () => {
 
   chai.use(chaiAsPromised)
+
+  describe('findMoneyClaimCourtsByName', () => {
+    const name = 'Central London County Court'
+    const path = '/court-finder/search-name/Central%20London%20County%20Court'
+    const court = { name, slug: 'central-london-county-court', addresses: [] }
+
+    for (const body of [court, [court], []]) {
+      it(`should handle ${Array.isArray(body) ? body.length + ' results' : 'a single court object'}`, async () => {
+        nock(mockClient).get(path).reply(200, body)
+        const response = await courtFinderClient.findMoneyClaimCourtsByName(name)
+        chai.expect(response).eql({ courts: Array.isArray(body) ? body : [body], statusCode: 200, valid: true })
+      })
+    }
+
+    it('should reject an error object returned with HTTP 200', async () => {
+      nock(mockClient).get(path).reply(200, { error: 'Unavailable' })
+      const response = await courtFinderClient.findMoneyClaimCourtsByName(name)
+      chai.expect(response).eql({ courts: [], statusCode: 502, valid: false })
+    })
+  })
 
   describe('findMoneyClaimCourtsByPostcode', () => {
     it('should return valid false if no court found', () => {

@@ -14,6 +14,20 @@ import { renderPage } from 'directions-questionnaire/routes/hearing-location'
 import { User } from 'idam/user'
 import { YesNoOption } from 'models/yesNoOption'
 
+export function renderCourtNotFound (res: express.Response, model: HearingLocation, option: string, query: string) {
+  const byName = option === AlternativeCourtOption.BY_NAME
+  const search = new HearingLocation(model.courtName, undefined, model.facilities,
+    model.courtName ? YesNoOption.NO : undefined, option, byName ? query : undefined, byName ? undefined : query)
+  const message = byName
+    ? 'We could not find a court. Check the spelling or search by postcode.'
+    : 'We could not find a court. Check the postcode or search by court or place name.'
+  renderPage(res, new Form(search, [{
+    property: byName ? 'alternativeCourtName' : 'alternativePostcode',
+    constraints: { courtNotFound: message },
+    children: []
+  }], search), false, undefined)
+}
+
 export function validateFormForErrors (form: Form<HearingLocation>, apiError: string): string {
   if (!apiError && form.model.alternativeOption === AlternativeCourtOption.BY_POSTCODE) {
     apiError = ValidationErrors.NO_ALTERNATIVE_POSTCODE_SUMMARY
@@ -40,7 +54,7 @@ export async function searchByPostCodeForEdgecase (res: express.Response, form: 
         form.model.alternativePostcode, undefined, courtDetails, form.model.alternativePostcode, undefined, true, AlternativeCourtOption.BY_POSTCODE
         )), true, apiError)
   } else {
-    await handlePostCodeSearchError(res, form, draft, resultPage, apiError)
+    renderCourtNotFound(res, form.model, AlternativeCourtOption.BY_POSTCODE, form.model.alternativePostcode)
   }
 }
 
@@ -58,7 +72,7 @@ export async function postCodeSearch (res: express.Response, form: Form<HearingL
         form.model.alternativePostcode, undefined, courtDetails, form.model.alternativePostcode, nearestCourtDetails, true, AlternativeCourtOption.BY_POSTCODE
         )), true, apiError)
   } else {
-    await handlePostCodeSearchError(res, form, draft, resultPage, undefined)
+    renderCourtNotFound(res, form.model, AlternativeCourtOption.BY_POSTCODE, form.model.alternativePostcode)
   }
 }
 
@@ -66,7 +80,7 @@ export async function locationSearch (res: express.Response, form: Form<HearingL
   searchParam: string, apiError: string, errorHandling: boolean) {
   if (searchParam !== undefined) {
     const courts: Court[] = await Court.getCourtsByName(searchParam)
-    if (courts) {
+    if (courts.length > 0) {
       let courtDetails: CourtDetails[] = []
       for (let court of courts) {
         courtDetails.push(await Court.getCourtDetails(court.slug))
@@ -78,11 +92,7 @@ export async function locationSearch (res: express.Response, form: Form<HearingL
         form.model.alternativePostcode, form.model.alternativeCourtSelected, courtDetails, searchParam, nearestCourtDetails, true, AlternativeCourtOption.BY_NAME
       )), true, apiError)
     } else {
-      if (errorHandling) {
-        renderPage(res, form, resultPage, apiError)
-      } else {
-        await handleLocationSearchError(res, form, draft, resultPage, undefined)
-      }
+      renderCourtNotFound(res, form.model, AlternativeCourtOption.BY_NAME, searchParam)
     }
   } else {
     if (errorHandling) {
