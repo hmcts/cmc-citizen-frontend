@@ -1,9 +1,10 @@
+import { rejects } from 'node:assert'
 import * as chai from 'chai'
 import { CourtFinderClient } from 'court-finder-client/courtFinderClient'
 import { CourtFinderResponse } from 'court-finder-client/courtFinderResponse'
 
-const nock = require('nock')
-const chaiAsPromised = require('chai-as-promised')
+const nockModule = require('nock')
+const nock = nockModule.default ?? nockModule
 const mockClient = 'http://localhost'
 const courtFinderClient: CourtFinderClient = new CourtFinderClient(mockClient)
 
@@ -67,8 +68,6 @@ const expectedResponse = {
 
 describe('CourtFinderClient', () => {
 
-  chai.use(chaiAsPromised)
-
   describe('findMoneyClaimCourtsByName', () => {
     const name = 'Central London County Court'
     const path = '/court-finder/search-name/Central%20London%20County%20Court'
@@ -123,7 +122,7 @@ describe('CourtFinderClient', () => {
     })
 
     it('should reject promise if no postcode', () =>
-      chai.expect(courtFinderClient.findMoneyClaimCourtsByPostcode('')).rejectedWith('Missing postcode')
+      rejects(courtFinderClient.findMoneyClaimCourtsByPostcode(''), reason => reason === 'Missing postcode')
     )
   })
 })
