@@ -5132,7 +5132,7 @@ __metadata:
     gulp-rename: "npm:^2.0.0"
     gulp-replace: "npm:^1.1.3"
     gulp-sass: "npm:^6.0.0"
-    helmet: "npm:^8.0.0"
+    helmet: "npm:^9.0.0"
     hpkp: "npm:^3.0.0"
     html_codesniffer: "npm:2.5.1"
     http-status-codes: "npm:^2.0.0"
@@ -8717,10 +8717,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"helmet@npm:^8.0.0":
-  version: 8.3.0
-  resolution: "helmet@npm:8.3.0"
-  checksum: 10/077db98df8f8ea749aeab0f56eabe1f37d0ca2ae475c095bc30adf850fe714ea67469dc94b6a6e1b786cde25a40452784e20b728e59c63baa2b18ba12518a6fe
+"helmet@npm:^9.0.0":
+  version: 9.0.0
+  resolution: "helmet@npm:9.0.0"
+  checksum: 10/2270995f458031bdfee0ed2a4e1b72f831f18fa5cddc7ca897ba7290abe8e48047a61a5610dd970075928a05c96065519eec28c654df0242ed0c35822303908c
   languageName: node
   linkType: hard
 
