@@ -13,8 +13,8 @@ RUN mkdir -p .yarn/bin \
       'exec node "/usr/src/app/$(sed -n "s/^yarnPath:[[:space:]]*//p" "/usr/src/app/.yarnrc.yml")" "$@"' \
       > .yarn/bin/yarn \
     && chmod +x .yarn/bin/yarn \
-    && yarn config set proxy "$http_proxy" \
-    && yarn config set https-proxy "$https_proxy" \
+    && yarn config set httpProxy "$http_proxy" \
+    && yarn config set httpsProxy "$https_proxy" \
     && PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true yarn install --immutable \
     && yarn cache clean
 USER hmcts
