@@ -65,7 +65,7 @@ Each hold in `renovate.json` gives its reason in `description`.
 | `connect-redis` | below 9.0.0 | ^7.1.0 | 9+ only supports node-redis v5; the session store uses ioredis |
 | `@opentelemetry/instrumentation-http`, `-pg`, `-mysql` (resolutions) | below 0.222.1, 0.74.0, 0.68.0 | 0.222.0, 0.73.0, 0.67.0 | held to the ranges `@azure/monitor-opentelemetry` declares |
 | `typescript` | below 5.0.0 | ^3.9.8 | `@typescript-eslint` 5, `tsconfig.json` and ts-node; planned migration |
-| `@types/node` | below 25.0.0 | ^24.0.0 | matches the Node 24 Docker base image |
+| `@types/node` | below 25.0.0 | ^24.0.0 | held pending a separate compatibility assessment for newer type definitions |
 | `@types/config` | below 4.0.0 | ^0.0.41 | version 4 is an empty stub |
 | `eslint` | below 9.0.0 | ^8.20.0 | flat config and `@typescript-eslint` 5; planned migration |
 | `eslint` (`sass-lint/eslint` resolution) | below 6.0.0 | ^5.0.0 | sass-lint 1.x loads ESLint 5 formatter paths |
@@ -73,7 +73,7 @@ Each hold in `renovate.json` gives its reason in `description`.
 | `glob-parent` (resolution) | below 7.0.0 | ^6.0.0 | version 7 is ESM-only; consumers `require()` it |
 | `brace-expansion` (resolutions) | majors disabled | 1.1.22, 2.1.8, 5.1.0 | each override must stay on the major its consumers request |
 
-`.nvmrc` says Node 26.13.1 but the Docker base image is `node:24-alpine`, which the `@types/node` hold follows. Align them when the runtime moves.
+The runtime pin and Docker images now use Node 26.15.1. The `@types/node` hold remains separate from the runtime upgrade.
 
 The `@typescript-eslint` rule's description says TypeScript is held on 3.9, but the `typescript` rule allows up to 4.x.
 
