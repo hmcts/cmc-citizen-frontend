@@ -1,4 +1,4 @@
-FROM hmctspublic.azurecr.io/base/node:24-alpine
+FROM hmctspublic.azurecr.io/base/node:26-alpine
 
 USER root
 
