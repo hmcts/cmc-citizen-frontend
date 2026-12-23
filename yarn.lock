@@ -8745,9 +8745,9 @@ __metadata:
   linkType: hard
 
 "hono@npm:^4.11.4":
-  version: 4.13.18
-  resolution: "hono@npm:4.13.18"
-  checksum: 10/8fcbe45507c6f4c44ac0df296a7f82056ff3e21a7e00e316ee9406121e63547103959be9fa0d14c1463b186380d5e9078b09112d42ca48954e60b96aad6c19fb
+  version: 4.13.27
+  resolution: "hono@npm:4.13.27"
+  checksum: 10/189acb042d6d5330084ee3248498345a4931f22fc1b3614ede6f6d3c59bead36e001d4514cad9161f439dcf2609f80eee2a79452c0bb0310c402564d8d3e1577
   languageName: node
   linkType: hard
 
