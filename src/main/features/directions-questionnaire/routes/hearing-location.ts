@@ -13,8 +13,7 @@ import { getUsersRole } from 'directions-questionnaire/helpers/directionsQuestio
 import { User } from 'idam/user'
 
 import { CourtDetails } from 'court-finder-client/courtDetails'
-import { NotFoundError } from 'errors'
-import { handlePostCodeSearchError, getNearestCourtDetails, handleLocationSearchError, postCodeSearch,
+import { renderCourtNotFound, handlePostCodeSearchError, getNearestCourtDetails, handleLocationSearchError, postCodeSearch,
   locationSearch, searchByPostCodeForEdgecase } from 'directions-questionnaire/helpers/hearingLocationsHelper'
 
 export function renderPage (res: express.Response, form: Form<HearingLocation>, resultPage: boolean, apiError: string) {
@@ -125,7 +124,7 @@ export default express.Router()
               let courtDetail: CourtDetails = undefined
               const court: Court[] = await Court.getCourtsByName(form.model.alternativeCourtSelected)
               if (!court || court.length === 0) {
-                return next(new NotFoundError(req.path))
+                return renderCourtNotFound(res, form.model, AlternativeCourtOption.BY_NAME, form.model.alternativeCourtSelected)
               }
               if (court[0]) {
                 courtDetail = await Court.getCourtDetails(court[0].slug)
