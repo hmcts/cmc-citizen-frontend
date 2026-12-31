@@ -5167,7 +5167,7 @@ __metadata:
     randomstring: "npm:^1.1.5"
     reflect-metadata: "npm:^0.2.0"
     require-directory: "npm:^2.1.1"
-    sass: "npm:^1.48.0"
+    sass: "npm:^2.0.0"
     sass-lint: "npm:^1.13.1"
     serve-favicon: "npm:^2.5.0"
     sinon: "npm:^22.0.0"
@@ -13626,9 +13626,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:^1.48.0":
-  version: 1.108.2
-  resolution: "sass@npm:1.108.2"
+"sass@npm:^2.0.0":
+  version: 2.3.0
+  resolution: "sass@npm:2.3.0"
   dependencies:
     "@parcel/watcher": "npm:^2.4.1"
     chokidar: "npm:^5.0.0"
@@ -13639,7 +13639,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 10/44df98c784b0674281833cfcf516cc4474d9efb4d2d62dd045930b2e42b95326b8aaa0d4f41767aeed2ece51d15167028e7213794886d9aff29c2274356d56ef
+  checksum: 10/d8d120516704a3bcf76f561e842fa81a3d3bc75786c6ed9fcffd65235e42338f2c0defa9dd83e5f9f4d6697389f3d33b14e465719c2c379a401a725d28062761
   languageName: node
   linkType: hard
 

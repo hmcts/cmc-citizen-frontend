@@ -142,7 +142,7 @@
     "pa11y": "^10.0.0",
     "patch-package": "^8.0.0",
     "randomstring": "^1.1.5",
-    "sass": "^1.48.0",
+    "sass": "^2.0.0",
     "sass-lint": "^1.13.1",
     "sinon": "^22.0.0",
     "sinon-chai": "^4.0.0",
