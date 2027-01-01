@@ -84,3 +84,9 @@ export function rejectName (): mock.Scope {
     .get(searchNamePath)
     .reply(HttpStatus.INTERNAL_SERVER_ERROR)
 }
+
+export function resolveEmptyPostcodeSearch (): mock.Scope {
+  return mock(baseURL)
+    .get(endpointPath)
+    .reply(HttpStatus.OK, [])
+}

@@ -437,20 +437,19 @@ describe('Directions Questionnaire - hearing location', () => {
               .expect(res => expect(res).to.be.successful.withText('We have found a court nearest to ', 'div class="error-summary"'))
           })
 
-          it('should handle exception and reder error if court finder is not functioning', async () => {
+          it('should explain how to retry an empty postcode search', async () => {
             const searchWithPostCodeSecondLoopFormData = { courtAccepted: undefined, courtName: 'Test court', alternativeCourtSelected: 'no', alternativeOption: 'postcode', alternativePostcode: 'AB1 2CD', searchParam: 'AB1 2CD', searchLoop: true, searchType: 'postcode' }
 
             claimStoreServiceMock.resolveRetrieveClaimByExternalId(claim)
             draftStoreServiceMock.resolveFind('directionsQuestionnaire')
             draftStoreServiceMock.resolveFind('response')
-            courtFinderMock.rejectFind()
-            courtFinderMock.rejectFind()
+            courtFinderMock.resolveEmptyPostcodeSearch()
 
             await request(app)
               .post(pagePath)
               .set('Cookie', `${cookieName}=ABC`)
               .send(searchWithPostCodeSecondLoopFormData)
-              .expect(res => expect(res).to.be.successful.withText('Choose a hearing location', 'div class="error-summary"'))
+              .expect(res => expect(res).to.be.successful.withText('Choose a hearing location', 'Check the postcode or search by court or place name.'))
           })
 
           it('should render error for invalid location search when previous search was with postcode', async () => {
@@ -665,7 +664,20 @@ describe('Directions Questionnaire - hearing location', () => {
               .expect(res => expect(res).to.be.serverError.withText('Error'))
           })
 
-          it('should return 404 when selected court name returns no results from court finder', async () => {
+          it('should keep the search term and explain how to retry an empty name search', async () => {
+            claimStoreServiceMock.resolveRetrieveClaimByExternalId(claim)
+            draftStoreServiceMock.resolveFind('directionsQuestionnaire')
+            draftStoreServiceMock.resolveFind('response')
+            courtFinderMock.resolveNameFindWithNoCourt()
+
+            await request(app)
+              .post(pagePath)
+              .set('Cookie', `${cookieName}=ABC`)
+              .send({ courtAccepted: 'no', courtName: 'Test Court', alternativeOption: 'name', alternativeCourtName: 'Nowhere' })
+              .expect(res => expect(res).to.be.successful.withText('Check the spelling or search by postcode.', 'Nowhere'))
+          })
+
+          it('should show a search error when the selected court is no longer available', async () => {
             const alternativeCourtSelectedFormData = { courtAccepted: undefined, courtName: 'Test Court', alternativeCourtSelected: 'NonExistent Court Name', alternativeOption: undefined, alternativeCourtName: 'NonExistent Court Name' }
 
             claimStoreServiceMock.resolveRetrieveClaimByExternalId(claim)
@@ -677,7 +689,7 @@ describe('Directions Questionnaire - hearing location', () => {
               .post(pagePath)
               .set('Cookie', `${cookieName}=ABC`)
               .send(alternativeCourtSelectedFormData)
-              .expect(res => expect(res).to.be.notFound)
+              .expect(res => expect(res).to.be.successful.withText('Check the spelling or search by postcode.', 'NonExistent Court Name'))
           })
         })
       })

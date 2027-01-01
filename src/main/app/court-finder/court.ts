@@ -27,6 +27,9 @@ export class Court {
     const courtFinderClient: CourtFinderClient = new CourtFinderClient()
     const response: CourtFinderResponse = await courtFinderClient.findMoneyClaimCourtsByName(name)
 
+    if (response.statusCode === 404) {
+      return []
+    }
     if (response.statusCode !== 200) {
       throw new Error(`Court finder API returned ${response.statusCode}`)
     }

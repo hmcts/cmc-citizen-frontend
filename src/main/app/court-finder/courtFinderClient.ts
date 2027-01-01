@@ -21,7 +21,7 @@ export class CourtFinderClient {
       return Promise.reject('Missing postcode')
     }
 
-    return this.performRequest(this.postCodeSearchUrl + `${postcode}`)
+    return this.performRequest(this.postCodeSearchUrl + postcode, 'postcode')
   }
 
   public findMoneyClaimCourtsByName (name: string): Promise<CourtFinderResponse> {
@@ -29,7 +29,7 @@ export class CourtFinderClient {
       return Promise.reject('Missing court name')
     }
 
-    return this.performRequest(this.nameSearchUrl + encodeURIComponent(name))
+    return this.performRequest(this.nameSearchUrl + encodeURIComponent(name), 'name')
   }
 
   public getCourtDetails (slug: string): Promise<CourtDetailsResponse> {
@@ -42,7 +42,7 @@ export class CourtFinderClient {
     return this.performCourtDetailsRequest(uri)
   }
 
-  private performRequest (uri: string): Promise<CourtFinderResponse> {
+  private performRequest (uri: string, searchBy: 'name' | 'postcode'): Promise<CourtFinderResponse> {
     return this.request.get({
       json: false,
       resolveWithFullResponse: true,
@@ -53,17 +53,14 @@ export class CourtFinderClient {
         return new CourtFinderResponse(response.statusCode, false)
       }
 
-      const courtFinderResponse: CourtFinderResponse = new CourtFinderResponse(200, true)
-      const responseBody: any[] = typeof response.body === 'string' ? JSON.parse(response.body) : response.body
+      const body = typeof response.body === 'string' ? JSON.parse(response.body) : response.body
+      const courts = searchBy === 'name' && !Array.isArray(body) ? [body] : body
+      if (!Array.isArray(courts) || courts.some(court => typeof court?.slug !== 'string' || !court.slug.trim())) {
+        return new CourtFinderResponse(502, false)
+      }
 
-      courtFinderResponse.addAll(
-        responseBody.map((court: any) => {
-          return new Court(
-            court.name,
-            court.slug,
-            court.addresses
-            )
-        }))
+      const courtFinderResponse = new CourtFinderResponse(200, true)
+      courtFinderResponse.addAll(courts.map(court => new Court(court.name, court.slug, court.addresses)))
       return courtFinderResponse
     })
   }
